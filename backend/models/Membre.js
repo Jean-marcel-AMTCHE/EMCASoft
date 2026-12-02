@@ -1,0 +1,46 @@
+const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
+
+const membreSchema = new mongoose.Schema({
+  nom: { type: String, required: true, trim: true },
+  prenom: { type: String, required: true, trim: true },
+  email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+  motDePasse: { type: String, required: true, minlength: 8, select: false },
+  telephone: String,
+  dateNaissance: Date,
+  sexe: { type: String, enum: ['homme', 'femme'] },
+  adresse: String,
+  subdivision: {
+    type: String,
+    enum: ['montreal', 'gatineau-ottawa', 'quebec'],
+    required: true
+  },
+  role: {
+    type: String,
+    enum: ['membre', 'tresorier', 'pasteur', 'admin'],
+    default: 'membre'
+  },
+  groupes: [{
+    type: String,
+    enum: ['membre-simple', 'pasteur', 'predicateur', 'choriste', 'tresorier']
+  }],
+  baptise: { type: Boolean, default: false },
+  dateBapteme: Date,
+  statutCompte: {
+    type: String,
+    enum: ['en_attente', 'actif', 'suspendu'],
+    default: 'en_attente'
+  },
+  parent: { type: mongoose.Schema.Types.ObjectId, ref: 'Membre' }
+}, { timestamps: true });
+
+membreSchema.pre('save', async function () {
+  if (!this.isModified('motDePasse')) return;
+  this.motDePasse = await bcrypt.hash(this.motDePasse, 12);
+});
+
+membreSchema.methods.verifierMotDePasse = function (motDePasseSaisi) {
+  return bcrypt.compare(motDePasseSaisi, this.motDePasse);
+};
+
+module.exports = mongoose.model('Membre', membreSchema);
