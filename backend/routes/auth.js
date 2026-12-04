@@ -2,6 +2,7 @@ const express = require('express');
 const jwt = require('jsonwebtoken');
 const rateLimit = require('express-rate-limit');
 const Membre = require('../models/Membre');
+const { verifierToken } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -105,6 +106,21 @@ router.post('/connexion', limiteurConnexion, async (req, res) => {
     console.error('Erreur connexion :', err.message);
     res.status(500).json({ message: 'Erreur du serveur.' });
   }
+});
+
+router.get('/moi', verifierToken, (req, res) => {
+  const m = req.membre;
+  res.json({
+    membre: {
+      id: m._id,
+      nom: m.nom,
+      prenom: m.prenom,
+      email: m.email,
+      role: m.role,
+      subdivision: m.subdivision,
+      statutCompte: m.statutCompte
+    }
+  });
 });
 
 module.exports = router;

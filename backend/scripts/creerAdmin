@@ -1,0 +1,58 @@
+require('dotenv').config();
+const readline = require('readline');
+const mongoose = require('mongoose');
+const Membre = require('../models/Membre');
+
+function poser(question, masquer = false) {
+  return new Promise((resolve) => {
+    const rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout,
+      terminal: true
+    });
+    rl._writeToOutput = (texte) => {
+      rl.output.write(rl.masque ? '*' : texte);
+    };
+    rl.question(question, (reponse) => {
+      rl.close();
+      if (masquer) console.log('');
+      resolve(reponse.trim());
+    });
+    rl.masque = masquer;
+  });
+}
+
+async function main() {
+  await mongoose.connect(process.env.MONGO_URI);
+
+  if (await Membre.findOne({ role: 'admin' })) {
+    console.log('Un administrateur existe déjà. Opération annulée.');
+    return;
+  }
+
+  const prenom = await poser('Prénom : ');
+  const nom = await poser('Nom : ');
+  const email = (await poser('Courriel : ')).toLowerCase();
+  const subdivision = await poser('Subdivision (montreal / gatineau-ottawa / quebec) : ');
+  const mdp = await poser('Mot de passe (12 caractères minimum) : ', true);
+  const mdp2 = await poser('Confirmez le mot de passe : ', true);
+
+  if (!prenom || !nom) throw new Error('Nom et prénom obligatoires.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Courriel invalide.');
+  if (!['montreal', 'gatineau-ottawa', 'quebec'].includes(subdivision)) throw new Error('Subdivision invalide.');
+  if (mdp.length < 12) throw new Error('Mot de passe trop court (12 caractères minimum).');
+  if (mdp !== mdp2) throw new Error('Les mots de passe ne correspondent pas.');
+  if (await Membre.findOne({ email })) throw new Error('Ce courriel existe déjà.');
+
+  await Membre.create({
+    nom, prenom, email, subdivision,
+    motDePasse: mdp,
+    role: 'admin',
+    statutCompte: 'actif'
+  });
+  console.log('Administrateur créé. Vous pouvez vous connecter.');
+}
+
+main()
+  .catch((err) => console.error('Erreur :', err.message))
+  .finally(() => mongoose.disconnect());
