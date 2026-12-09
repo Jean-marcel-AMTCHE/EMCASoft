@@ -25,10 +25,12 @@ function poser(question, masquer = false) {
 async function main() {
   await mongoose.connect(process.env.MONGO_URI);
 
-  if (await Membre.findOne({ role: 'admin' })) {
-    console.log('Un administrateur existe déjà. Opération annulée.');
+    const nbAdmins = await Membre.countDocuments({ role: 'admin' });
+  if (nbAdmins >= 2) {
+    console.log('Les deux administrateurs principaux existent déjà. Opération annulée.');
     return;
   }
+  console.log(`Administrateurs actuels : ${nbAdmins}/2`);
 
   const prenom = await poser('Prénom : ');
   const nom = await poser('Nom : ');
