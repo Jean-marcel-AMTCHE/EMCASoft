@@ -1,20 +1,28 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
+const { PROVINCES } = require('../config/provinces');
 
 const membreSchema = new mongoose.Schema({
-  nom: { type: String, required: true, trim: true },
-  prenom: { type: String, required: true, trim: true },
+  nom: { type: String, required: true, trim: true, maxlength: 100 },
+  prenom: { type: String, required: true, trim: true, maxlength: 150 },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   motDePasse: { type: String, required: true, minlength: 8, select: false },
-  telephone: String,
+  telephone: { type: String, trim: true, maxlength: 25 },
   dateNaissance: Date,
   sexe: { type: String, enum: ['homme', 'femme'] },
-  adresse: String,
-  subdivision: {
-    type: String,
-    enum: ['montreal', 'gatineau-ottawa', 'quebec'],
-    required: true
+
+  eglise: { type: String, enum: PROVINCES },
+  adresse: {
+    ligne1: { type: String, trim: true, maxlength: 120 },
+    ligne2: { type: String, trim: true, maxlength: 60 },
+    ville: { type: String, trim: true, maxlength: 80 },
+    province: { type: String, enum: PROVINCES },
+    codePostal: { type: String, trim: true, uppercase: true, maxlength: 10 }
   },
+
+  // Ancien champ, conservé pour les comptes existants
+  subdivision: { type: String, enum: ['montreal', 'gatineau-ottawa', 'quebec'] },
+
   role: {
     type: String,
     enum: ['membre', 'tresorier', 'pasteur', 'admin'],

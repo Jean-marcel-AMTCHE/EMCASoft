@@ -1,5 +1,5 @@
 import { useAuth } from '../context/AuthContext';
-import { LIBELLES_ROLES, libelleSubdivision } from '../libelles';
+import { LIBELLES_ROLES, libelleProvince } from '../libelles';
 
 export default function TableauDeBord() {
   const { membre } = useAuth();
@@ -20,8 +20,8 @@ export default function TableauDeBord() {
           <p>{LIBELLES_ROLES[membre.role] || membre.role}</p>
         </article>
         <article className="carte">
-          <h3>Ma subdivision</h3>
-          <p>{libelleSubdivision(membre.subdivision)}</p>
+          <h3>Mon Église</h3>
+          <p>{membre.eglise ? libelleProvince(membre.eglise) : 'Non renseignée'}</p>
         </article>
       </div>
     </div>
