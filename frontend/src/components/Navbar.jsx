@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { LOGO, LIEN_DIRECT } from '../config';
 
 const MENU = [
   { libelle: 'Accueil', chemin: '/', exact: true },
@@ -13,19 +14,54 @@ const MENU = [
       { libelle: 'Ottawa - Gatineau', chemin: '/lieux-de-culte/ottawa-gatineau' }
     ]
   },
-  { libelle: 'Nos programmes', chemin: '/programmes' },
-  { libelle: 'Enseignements', chemin: '/enseignements' },
-  { libelle: 'Faire un don', chemin: '/faire-un-don' },
-  { libelle: 'Faire un legs', chemin: '/faire-un-legs' },
+  {
+    libelle: 'Nos programmes',
+    sous: [
+      { libelle: 'Activités', chemin: '/programmes/activites' },
+      { libelle: 'Enseignements', chemin: '/programmes/enseignements' }
+    ]
+  },
+  {
+    libelle: 'Don & legs',
+    sous: [
+      { libelle: 'Faire un don', chemin: '/faire-un-don' },
+      { libelle: 'Faire un legs', chemin: '/faire-un-legs' }
+    ]
+  },
   { libelle: 'Besoins de l’église', chemin: '/besoins' },
   { libelle: 'Nous joindre', chemin: '/nous-joindre' }
 ];
+
+function BoutonDirect({ onClick }) {
+  const contenu = (
+    <>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <rect x="2" y="6" width="13" height="12" rx="2" fill="currentColor" />
+        <path d="M17 10l5-3v10l-5-3z" fill="currentColor" />
+      </svg>
+      <span>En direct</span>
+    </>
+  );
+
+  if (LIEN_DIRECT) {
+    return (
+      <a href={LIEN_DIRECT} className="bouton-direct" target="_blank" rel="noopener noreferrer">
+        {contenu}
+      </a>
+    );
+  }
+  return (
+    <Link to="/en-direct" className="bouton-direct" onClick={onClick}>
+      {contenu}
+    </Link>
+  );
+}
 
 export default function Navbar() {
   const { membre, deconnexion } = useAuth();
   const navigate = useNavigate();
   const [menuOuvert, setMenuOuvert] = useState(false);
-  const [sousOuvert, setSousOuvert] = useState(false);
+  const [sousOuvert, setSousOuvert] = useState(null);
   const [utilisateurOuvert, setUtilisateurOuvert] = useState(false);
   const [logoOk, setLogoOk] = useState(true);
   const refEntete = useRef(null);
@@ -33,7 +69,7 @@ export default function Navbar() {
   useEffect(() => {
     function clicExterieur(e) {
       if (refEntete.current && !refEntete.current.contains(e.target)) {
-        setSousOuvert(false);
+        setSousOuvert(null);
         setUtilisateurOuvert(false);
       }
     }
@@ -43,7 +79,7 @@ export default function Navbar() {
 
   function fermerTout() {
     setMenuOuvert(false);
-    setSousOuvert(false);
+    setSousOuvert(null);
     setUtilisateurOuvert(false);
   }
 
@@ -55,20 +91,64 @@ export default function Navbar() {
 
   return (
     <header className="entete" ref={refEntete}>
-      <div className="conteneur entete-haut">
-        <Link to="/" className="marque" onClick={fermerTout}>
-          {logoOk && (
+      <div className="conteneur-large entete-grille">
+        <Link to="/" className="marque" onClick={fermerTout} aria-label="Accueil">
+          {logoOk ? (
             <img
-              src="/logo.png"
+              src={LOGO}
               alt="Logo de l’Église méthodiste du Canada"
               className="logo-img"
               onError={() => setLogoOk(false)}
             />
+          ) : (
+            <span className="marque-texte">EMCA<span>Soft</span></span>
           )}
-          <span className="marque-texte">EMCA<span>Soft</span></span>
         </Link>
 
+        <nav className={`menu ${menuOuvert ? 'ouvert' : ''}`} aria-label="Menu principal">
+          {MENU.map((item) =>
+            item.sous ? (
+              <div
+                key={item.libelle}
+                className={`avec-sous ${sousOuvert === item.libelle ? 'ouvert' : ''}`}
+              >
+                <button
+                  type="button"
+                  className="lien-menu"
+                  aria-expanded={sousOuvert === item.libelle}
+                  onClick={() => {
+                    setSousOuvert(sousOuvert === item.libelle ? null : item.libelle);
+                    setUtilisateurOuvert(false);
+                  }}
+                >
+                  {item.libelle}
+                  <span className="fleche" aria-hidden="true" />
+                </button>
+                <div className="sous-menu">
+                  {item.sous.map((s) => (
+                    <NavLink key={s.chemin} to={s.chemin} onClick={fermerTout}>
+                      {s.libelle}
+                    </NavLink>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <NavLink
+                key={item.chemin}
+                to={item.chemin}
+                end={item.exact}
+                className="lien-menu"
+                onClick={fermerTout}
+              >
+                {item.libelle}
+              </NavLink>
+            )
+          )}
+        </nav>
+
         <div className="actions-entete">
+          <BoutonDirect onClick={fermerTout} />
+
           <button
             type="button"
             className="icone-utilisateur"
@@ -76,7 +156,7 @@ export default function Navbar() {
             aria-expanded={utilisateurOuvert}
             onClick={() => {
               setUtilisateurOuvert(!utilisateurOuvert);
-              setSousOuvert(false);
+              setSousOuvert(null);
             }}
           >
             <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
@@ -111,43 +191,6 @@ export default function Navbar() {
           </button>
         </div>
       </div>
-
-      <nav className={`menu ${menuOuvert ? 'ouvert' : ''}`} aria-label="Menu principal">
-        {MENU.map((item) =>
-          item.sous ? (
-            <div key={item.libelle} className={`avec-sous ${sousOuvert ? 'ouvert' : ''}`}>
-              <button
-                type="button"
-                className="lien-menu"
-                aria-expanded={sousOuvert}
-                onClick={() => {
-                  setSousOuvert(!sousOuvert);
-                  setUtilisateurOuvert(false);
-                }}
-              >
-                {item.libelle} <span aria-hidden="true">▾</span>
-              </button>
-              <div className="sous-menu">
-                {item.sous.map((s) => (
-                  <NavLink key={s.chemin} to={s.chemin} onClick={fermerTout}>
-                    {s.libelle}
-                  </NavLink>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <NavLink
-              key={item.chemin}
-              to={item.chemin}
-              end={item.exact}
-              className="lien-menu"
-              onClick={fermerTout}
-            >
-              {item.libelle}
-            </NavLink>
-          )
-        )}
-      </nav>
     </header>
   );
 }
