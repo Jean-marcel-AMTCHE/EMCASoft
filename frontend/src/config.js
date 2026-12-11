@@ -1,4 +1,4 @@
-export const LOGO = '/logo.jpg';
+export const LOGO = '/logo.PNG';
 export const NOM_EGLISE = 'Église méthodiste du Canada';
 export const DEVISE = 'Rassembler · Intégrer · Sanctifier';
 
@@ -10,7 +10,7 @@ export const ANNONCE = 'Bienvenue sur le nouveau site de l’Église méthodiste
 export const LIEN_DIRECT = '';
 
 // Grande affiche de l'accueil
-export const IMAGE_AFFICHE = '/images/affiche.jpg';
+export const IMAGE_AFFICHE = '/images/affiche.jpeg';
 export const TITRE_AFFICHE = ['Église', 'Méthodiste', 'du Canada'];
 export const TEXTE_AFFICHE =
   'Rassembler, intégrer, sanctifier. [Votre phrase d’accueil sera placée ici.]';
