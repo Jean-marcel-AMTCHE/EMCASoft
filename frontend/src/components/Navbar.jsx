@@ -65,6 +65,17 @@ export default function Navbar() {
   const [utilisateurOuvert, setUtilisateurOuvert] = useState(false);
   const [logoOk, setLogoOk] = useState(true);
   const refEntete = useRef(null);
+    const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    function surDefilement() {
+      const y = window.scrollY;
+      // Deux seuils différents pour éviter que l'en-tête clignote
+      setCompact((actuel) => (actuel ? y > 20 : y > 80));
+    }
+    window.addEventListener('scroll', surDefilement, { passive: true });
+    return () => window.removeEventListener('scroll', surDefilement);
+  }, []);
 
   useEffect(() => {
     function clicExterieur(e) {
@@ -90,7 +101,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="entete" ref={refEntete}>
+    <header className={`entete${compact ? ' compact' : ''}`} ref={refEntete}>
       <div className="conteneur-large entete-grille">
         <Link to="/" className="marque" onClick={fermerTout} aria-label="Accueil">
           {logoOk ? (

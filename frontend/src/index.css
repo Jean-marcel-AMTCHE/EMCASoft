@@ -482,3 +482,29 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Logo rond dans le pied de page: sans carré blanc derrière */
 .logo-pied { background: none; padding: 0; border-radius: 50%; height: 96px; }
+
+/* ===== Logo plus grand, qui se réduit au défilement ===== */
+.logo-img { height: 68px; transition: height .25s ease; }
+.entete-grille { min-height: 88px; transition: min-height .25s ease; }
+.entete.compact .logo-img { height: 52px; }
+.entete.compact .entete-grille { min-height: 68px; }
+
+@media (min-width: 640px) {
+  .logo-img { height: 84px; }
+  .entete-grille { min-height: 104px; }
+  .entete.compact .logo-img { height: 60px; }
+  .entete.compact .entete-grille { min-height: 76px; }
+}
+
+@media (min-width: 1320px) {
+  :root { --h-haut: 128px; }
+  .entete.compact { --h-haut: 84px; }
+  .logo-img { height: 108px; }
+  .entete.compact .logo-img { height: 66px; }
+  .entete-grille, .entete.compact .entete-grille { min-height: 0; }
+  .marque, .actions-entete { transition: height .25s ease; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-img, .entete-grille, .marque, .actions-entete { transition: none; }
+}
