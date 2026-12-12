@@ -548,3 +548,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   .menu.ouvert, .avec-sous.ouvert .sous-menu { animation: none; }
 }
+
+/* ===== Section sombre: carrée, sans barre dorée, sans survol ===== */
+.affiche { border-bottom: 0; }
+
+.section-nuit {
+  border-radius: 0;
+  padding: 4.5rem 0 5rem;
+}
+.nuit-grille { gap: 3.5rem; }
+.nuit-titre { text-wrap: balance; transition: none; }
+
+/* Les écritures restent telles, même sous la souris */
+.nuit-bloc:hover .nuit-titre { color: #fff; }
+.nuit-bloc:hover .nuit-texte { color: #e6ebf7; }
+
+/* La section suivante n'a plus besoin d'épouser des coins arrondis */
+.adresses { margin-top: 0; padding: 5rem 0 5.5rem; }

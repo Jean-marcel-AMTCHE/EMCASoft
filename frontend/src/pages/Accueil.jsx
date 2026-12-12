@@ -1,32 +1,26 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Apparition from '../components/Apparition';
-import IconeLigne from '../components/IconeLigne';
 import { IMAGE_AFFICHE, TITRE_AFFICHE, TEXTE_AFFICHE } from '../config';
 
-// Section sombre sous l'affiche (textes fixes, sans animation).
-// Pour remplacer une icône par ton image: ajoute  image: '/images/ton-image.png'
+// Section sombre sous l'affiche (textes fixes, sans animation ni survol)
 const NUIT = [
   {
-    icone: 'temoignage',
     titre: 'Témoignages',
     texte: 'Découvrez les histoires de ceux dont la vie a été transformée par la foi.',
     lien: '/temoignages'
   },
   {
-    icone: 'formation',
     titre: 'Nos formations',
     texte: 'Des parcours pour approfondir votre foi et grandir à votre rythme.',
     lien: '/programmes/enseignements'
   },
   {
-    icone: 'famille',
-    titre: 'Nos familles',
-    texte: 'Chaque semaine, des moments de partage, de prière et de communion fraternelle.',
+    titre: 'Nos classes méthodistes',
+    texte: 'Des classes pour partager, prier et vous soutenir tout au long de l’année.',
     lien: '/programmes/activites'
   },
   {
-    icone: 'service',
     titre: 'Nos services',
     texte: 'Des équipes et des ressources pour prendre soin de vous et vous accompagner.',
     lien: '/nous-joindre'
@@ -70,17 +64,12 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* 2. Section sombre: icône, titre, texte (sans animation) */}
+            {/* 2. Section sombre: titre et texte (sans icône, sans animation) */}
       <section className="section-nuit">
         <div className="conteneur">
           <div className="nuit-grille">
             {NUIT.map((e) => (
               <Link to={e.lien} className="nuit-bloc" key={e.titre}>
-                {e.image ? (
-                  <img src={e.image} alt="" className="nuit-icone nuit-image" />
-                ) : (
-                  <IconeLigne nom={e.icone} />
-                )}
                 <h2 className="nuit-titre">{e.titre}</h2>
                 <p className="nuit-texte">{e.texte}</p>
               </Link>
