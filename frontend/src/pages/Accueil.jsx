@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Apparition from '../components/Apparition';
-import { IMAGE_AFFICHE, TITRE_AFFICHE, TEXTE_AFFICHE } from '../config';
-
+import Photo from '../components/Photo';
+import { IMAGES, IMAGE_AFFICHE, TITRE_AFFICHE, TEXTE_AFFICHE, SIGNALEMENT, SIGNALEMENT_ACTIF
+} from '../config';
 // Section sombre sous l'affiche (textes fixes, sans animation ni survol)
 const NUIT = [
   {
@@ -17,7 +18,7 @@ const NUIT = [
   },
   {
     titre: 'Nos classes méthodistes',
-    texte: 'Des classes pour partager, prier et vous soutenir tout au long de l’année.',
+    texte: 'Des petits groupes pour partager, prier et vous soutenir tout au long de l’année.',
     lien: '/programmes/activites'
   },
   {
@@ -27,19 +28,17 @@ const NUIT = [
   }
 ];
 
-
-
 const PUBLICS = [
-  { icone: '👩', titre: 'Pour les femmes' },
-  { icone: '👨', titre: 'Pour les hommes' },
-  { icone: '🧑', titre: 'Pour les jeunes' },
-  { icone: '🧒', titre: 'Pour les enfants' }
+  { repli: '👩', titre: 'Pour les femmes', image: IMAGES.femmes },
+  { repli: '👨', titre: 'Pour les hommes', image: IMAGES.hommes },
+  { repli: '🧑', titre: 'Pour les jeunes', image: IMAGES.jeunes },
+  { repli: '🧒', titre: 'Pour les enfants', image: IMAGES.enfants }
 ];
 
 const SOUTIEN = [
-  { icone: '💝', titre: 'Faire un don', texte: 'Soutenez la mission et les projets de l’Église.', lien: '/faire-un-don' },
-  { icone: '🕊️', titre: 'Faire un legs', texte: 'Transmettez votre foi et vos valeurs aux générations futures.', lien: '/faire-un-legs' },
-  { icone: '🛠️', titre: 'Besoins de l’église', texte: 'Découvrez comment aider concrètement l’Église.', lien: '/besoins' }
+  { repli: '💝', titre: 'Faire un don', image: IMAGES.don, lien: '/faire-un-don' },
+  { repli: '🕊️', titre: 'Faire un legs', image: IMAGES.legs, lien: '/faire-un-legs' },
+  { repli: '🛠️', titre: 'Besoins de l’église', image: IMAGES.besoins, lien: '/besoins' }
 ];
 
 export default function Accueil() {
@@ -64,7 +63,7 @@ export default function Accueil() {
         </div>
       </section>
 
-            {/* 2. Section sombre: titre et texte (sans icône, sans animation) */}
+      {/* 2. Section sombre: titre et texte (sans icône, sans animation) */}
       <section className="section-nuit">
         <div className="conteneur">
           <div className="nuit-grille">
@@ -78,7 +77,7 @@ export default function Accueil() {
         </div>
       </section>
 
-            {/* 3. Une Église, plusieurs lieux de culte */}
+      {/* 3. Une Église, plusieurs lieux de culte */}
       <section className="adresses">
         <div className="conteneur">
           <Apparition as="h2" id="adresses-titre" className="adresses-titre">
@@ -99,72 +98,66 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* 4. Mot du pasteur */}
-      <section className="section-claire">
-        <div className="conteneur section deux-blocs">
-          <Apparition id="pasteur-photo">
-            <div className="photo-pasteur" aria-hidden="true">✝</div>
-          </Apparition>
-          <Apparition id="pasteur-texte" delai={150}>
-            <p className="surtitre-sombre">Le mot du pasteur</p>
+      {/* 4. Mot du pasteur: texte à gauche, photo à droite */}
+      <section className="pasteur">
+        <div className="conteneur pasteur-grille">
+          <Apparition id="pasteur-texte" className="pasteur-texte">
             <h2>[Nom du pasteur]</h2>
             <p>
               [Présentation du pasteur et de son parcours. Ce texte sera remplacé
               par vos informations.]
             </p>
-            <Link to="/qui-sommes-nous" className="bouton bouton-principal">En savoir plus</Link>
+            <Link to="/qui-sommes-nous" className="bouton bouton-contour-sombre">
+              En savoir plus
+            </Link>
+          </Apparition>
+          <Apparition id="pasteur-photo" delai={150} className="pasteur-photo">
+            <Photo
+              src={IMAGES.pasteur}
+              alt="Le pasteur"
+              classe="pasteur-img"
+              classeRepli="pasteur-vide"
+              repli="✝"
+            />
           </Apparition>
         </div>
       </section>
 
-      {/* 5. Enseignements */}
-      <section className="bande-sombre">
+      {/* 5. Enseignements: image de fond, titre, texte, bouton */}
+      <section className="messages" style={{ '--image-fond': `url(${IMAGES.enseignements})` }}>
         <div className="conteneur">
           <Apparition as="h2" id="ens-titre">
             Des enseignements pour grandir dans la foi
           </Apparition>
-          <Apparition as="p" id="ens-texte" delai={120} className="sous-titre-section sous-titre-clair">
+          <Apparition as="p" id="ens-texte" delai={120}>
             [Présentation de vos enseignements et de vos messages. Texte à remplacer.]
           </Apparition>
           <Apparition id="ens-bouton" delai={240}>
-            <Link to="/programmes/enseignements" className="bouton bouton-or">Découvrir</Link>
+            <Link to="/programmes/enseignements" className="bouton bouton-contour">Découvrir</Link>
           </Apparition>
         </div>
       </section>
 
-      {/* 6. Activités pour tous */}
-      <section className="conteneur section">
-        <Apparition as="h2" id="pub-titre" className="titre-section">
-          Des activités pour toute la famille
-        </Apparition>
-        <Apparition as="p" id="pub-texte" delai={120} className="sous-titre-section">
-          [Présentation des groupes et des activités de l’Église. Texte à remplacer.]
-        </Apparition>
-        <div className="grille-4">
-          {PUBLICS.map((p, i) => (
-            <Apparition key={p.titre} id={`pub-${i}`} delai={i * 120}>
-              <Link to="/programmes/activites" className="carte-lien">
-                <span className="pastille" aria-hidden="true">{p.icone}</span>
-                <h3>{p.titre}</h3>
-              </Link>
-            </Apparition>
-          ))}
-        </div>
-      </section>
-
-      {/* 7. Soutenir l'Église */}
-      <section className="section-claire">
-        <div className="conteneur section">
-          <Apparition as="h2" id="soutien-titre" className="titre-section">
-            Soutenir l’Église
+      {/* 6. Activités: 4 photos rondes */}
+      <section className="plateformes plateformes-gris">
+        <div className="conteneur">
+          <Apparition as="h2" id="pub-titre" className="titre-plat">
+            Des activités pour toute la famille
           </Apparition>
-          <div className="grille">
-            {SOUTIEN.map((s, i) => (
-              <Apparition key={s.titre} id={`soutien-${i}`} delai={i * 120}>
-                <Link to={s.lien} className="carte-lien">
-                  <span className="pastille" aria-hidden="true">{s.icone}</span>
-                  <h3>{s.titre}</h3>
-                  <p>{s.texte}</p>
+          <div className="plateformes-grille quatre">
+            {PUBLICS.map((p, i) => (
+              <Apparition key={p.titre} id={`pub-${i}`} delai={i * 120}>
+                <Link to="/programmes/activites" className="plateforme">
+                  <div className="cercle">
+                    <Photo
+                      src={p.image}
+                      alt={p.titre}
+                      classe="cercle-img"
+                      classeRepli="cercle-repli"
+                      repli={p.repli}
+                    />
+                  </div>
+                  <span className="plateforme-nom">{p.titre}</span>
                 </Link>
               </Apparition>
             ))}
@@ -172,36 +165,103 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* 8. Rejoindre la communauté */}
-      <section className="bande-or">
-        <div className="conteneur deux-blocs bande-contenu">
-          <Apparition id="rejoindre-texte">
-            <h2>Rejoignez la communauté</h2>
-            <p>
-              Créez votre compte pour suivre votre fiche, votre famille et les informations
-              de votre Église.
-            </p>
+      {/* 7. Soutenir l'Église: 3 grandes photos rondes */}
+      <section className="plateformes">
+        <div className="conteneur">
+          <Apparition as="h2" id="soutien-titre" className="titre-plat">
+            Soutenir l’Église
           </Apparition>
-          <Apparition id="rejoindre-bouton" delai={150}>
+          <div className="plateformes-grille trois">
+            {SOUTIEN.map((s, i) => (
+              <Apparition key={s.titre} id={`soutien-${i}`} delai={i * 120}>
+                <Link to={s.lien} className="plateforme">
+                  <div className="cercle">
+                    <Photo
+                      src={s.image}
+                      alt={s.titre}
+                      classe="cercle-img"
+                      classeRepli="cercle-repli"
+                      repli={s.repli}
+                    />
+                  </div>
+                  <span className="plateforme-nom">{s.titre}</span>
+                </Link>
+              </Apparition>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Rejoindre la communauté: bande dégradée */}
+      <section className="communaute">
+        <div className="conteneur">
+          <Apparition as="h2" id="rejoindre-titre">Rejoignez la communauté</Apparition>
+          <Apparition as="p" id="rejoindre-texte" delai={120}>
+            Créez votre compte pour suivre votre fiche, votre famille et les informations
+            de votre Église.
+          </Apparition>
+          <Apparition id="rejoindre-bouton" delai={240}>
             {membre ? (
-              <Link to="/tableau-de-bord" className="bouton bouton-principal">Accéder à mon espace</Link>
+              <Link to="/tableau-de-bord" className="bouton bouton-contour">Accéder à mon espace</Link>
             ) : (
-              <Link to="/inscription" className="bouton bouton-principal">Créer mon compte</Link>
+              <Link to="/inscription" className="bouton bouton-contour">Créer mon compte</Link>
             )}
           </Apparition>
         </div>
       </section>
 
-      {/* 9. Bandeau final */}
-      <section className="bande-rouge">
-        <div className="conteneur">
-          <Apparition as="h2" id="final-titre">Une question ? Une demande de prière ?</Apparition>
-          <Apparition as="p" id="final-texte" delai={120}>Notre équipe est à votre écoute.</Apparition>
-          <Apparition id="final-bouton" delai={240}>
-            <Link to="/nous-joindre" className="bouton bouton-blanc">Nous joindre</Link>
-          </Apparition>
-        </div>
-      </section>
+            {/* 9. Signalement des abus */}
+      {SIGNALEMENT_ACTIF && (
+        <section className="signalement">
+          <div className="conteneur">
+            <Apparition id="signal-image" className="signalement-image">
+              <Photo
+                src={SIGNALEMENT.image}
+                alt=""
+                classe="signalement-img"
+                classeRepli="signalement-repli"
+                repli={
+                  <svg viewBox="0 0 160 160" width="150" height="150" aria-hidden="true">
+                    <path
+                      d="M30 24h100a22 22 0 0 1 22 22v50a22 22 0 0 1-22 22H88l-30 26v-26H30a22 22 0 0 1-22-22V46a22 22 0 0 1 22-22z"
+                      fill="#fff"
+                    />
+                    <path
+                      d="M80 44v52M54 68h52"
+                      stroke="#d4a62a"
+                      strokeWidth="12"
+                      strokeLinecap="round"
+                      fill="none"
+                    />
+                  </svg>
+                }
+              />
+            </Apparition>
+
+            <h2 className="signalement-titre">
+              <Apparition as="span" id="signal-t1" delai={100} className="signalement-mot">
+                Signalons
+              </Apparition>
+              <Apparition as="span" id="signal-t2" delai={250}>
+                les abus
+              </Apparition>
+            </h2>
+
+            <Apparition as="p" id="signal-liste" delai={400} className="signalement-liste">
+              Physique · Émotionnel · Psychologique · Financier · Spirituel · Discrimination
+            </Apparition>
+
+            <Apparition id="signal-boutons" delai={550} className="signalement-boutons">
+              <Link to="/signaler-un-abus" className="bouton-pastille">
+                Je suis victime d’un abus
+              </Link>
+              <Link to="/signaler-un-abus" className="bouton-pastille">
+                Je suis témoin d’un abus
+              </Link>
+            </Apparition>
+          </div>
+        </section>
+      )}
     </>
   );
 }

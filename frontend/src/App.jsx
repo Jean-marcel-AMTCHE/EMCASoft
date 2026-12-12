@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import RouteProtegee from './components/RouteProtegee';
 import PageSimple from './components/PageSimple';
 import Accueil from './pages/Accueil';
+import SignalerAbus from './pages/SignalerAbus';
 import Connexion from './pages/Connexion';
 import Inscription from './pages/Inscription';
 import TableauDeBord from './pages/TableauDeBord';
@@ -29,6 +30,8 @@ export default function App() {
           <Route path="/programmes/activites" element={<PageSimple titre="Activités" />} />
           <Route path="/programmes/enseignements" element={<PageSimple titre="Enseignements" />} />
           <Route path="/enseignements" element={<Navigate to="/programmes/enseignements" replace />} />
+
+          <Route path="/signaler-un-abus" element={<SignalerAbus />} />
 
           <Route path="/faire-un-don" element={<PageSimple titre="Faire un don" />} />
           <Route path="/faire-un-legs" element={<PageSimple titre="Faire un legs" />} />
