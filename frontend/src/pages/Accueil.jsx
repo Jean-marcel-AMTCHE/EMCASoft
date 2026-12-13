@@ -18,11 +18,11 @@ const NUIT = [
   },
   {
     titre: 'Nos classes méthodistes',
-    texte: 'Des petits groupes pour partager, prier et vous soutenir tout au long de l’année.',
+    texte: 'Des classes pour partager, prier et vous soutenir tout au long de l’année.',
     lien: '/programmes/activites'
   },
   {
-    titre: 'Nos services',
+    titre: 'Nos actions',
     texte: 'Des équipes et des ressources pour prendre soin de vous et vous accompagner.',
     lien: '/nous-joindre'
   }
@@ -36,9 +36,9 @@ const PUBLICS = [
 ];
 
 const SOUTIEN = [
-  { repli: '💝', titre: 'Faire un don', image: IMAGES.don, lien: '/faire-un-don' },
-  { repli: '🕊️', titre: 'Faire un legs', image: IMAGES.legs, lien: '/faire-un-legs' },
-  { repli: '🛠️', titre: 'Besoins de l’église', image: IMAGES.besoins, lien: '/besoins' }
+  { repli: '💝', titre: 'Dimanche 20 Décembre Noël à Ottawa - Gatineau', image: IMAGES.don, lien: '/faire-un-don' },
+  { repli: '🕊️', titre: 'Culte officiel de la Noël ce Jeudi 24 Décembre à Montréal ', image: IMAGES.legs, lien: '/faire-un-legs' },
+  { repli: '🛠️', titre: 'Culte officiel de la longue veille ce Jeudi 31 Décembre à Québec', image: IMAGES.besoins, lien: '/besoins' }
 ];
 
 export default function Accueil() {
@@ -102,10 +102,9 @@ export default function Accueil() {
       <section className="pasteur">
         <div className="conteneur pasteur-grille">
           <Apparition id="pasteur-texte" className="pasteur-texte">
-            <h2>[Nom du pasteur]</h2>
+            <h2>Rév Pasteur Félix Yaté</h2>
             <p>
-              [Présentation du pasteur et de son parcours. Ce texte sera remplacé
-              par vos informations.]
+              [Présentation du pasteur et de son parcours.]
             </p>
             <Link to="/qui-sommes-nous" className="bouton bouton-contour-sombre">
               En savoir plus
@@ -130,7 +129,7 @@ export default function Accueil() {
             Des enseignements pour grandir dans la foi
           </Apparition>
           <Apparition as="p" id="ens-texte" delai={120}>
-            [Présentation de vos enseignements et de vos messages. Texte à remplacer.]
+            Présentation des enseignements et des activités.
           </Apparition>
           <Apparition id="ens-bouton" delai={240}>
             <Link to="/programmes/enseignements" className="bouton bouton-contour">Découvrir</Link>
@@ -142,7 +141,7 @@ export default function Accueil() {
       <section className="plateformes plateformes-gris">
         <div className="conteneur">
           <Apparition as="h2" id="pub-titre" className="titre-plat">
-            Des activités pour toute la famille
+            Des activités pour toute l'église
           </Apparition>
           <div className="plateformes-grille quatre">
             {PUBLICS.map((p, i) => (
@@ -169,7 +168,7 @@ export default function Accueil() {
       <section className="plateformes">
         <div className="conteneur">
           <Apparition as="h2" id="soutien-titre" className="titre-plat">
-            Soutenir l’Église
+            Nos cultes officiels
           </Apparition>
           <div className="plateformes-grille trois">
             {SOUTIEN.map((s, i) => (
@@ -197,8 +196,8 @@ export default function Accueil() {
         <div className="conteneur">
           <Apparition as="h2" id="rejoindre-titre">Rejoignez la communauté</Apparition>
           <Apparition as="p" id="rejoindre-texte" delai={120}>
-            Créez votre compte pour suivre votre fiche, votre famille et les informations
-            de votre Église.
+            Créez votre compte pour suivre vos activités, votre communauté locale et les informations
+            de l'Église Méthodiste du Canada.
           </Apparition>
           <Apparition id="rejoindre-bouton" delai={240}>
             {membre ? (
@@ -215,27 +214,7 @@ export default function Accueil() {
         <section className="signalement">
           <div className="conteneur">
             <Apparition id="signal-image" className="signalement-image">
-              <Photo
-                src={SIGNALEMENT.image}
-                alt=""
-                classe="signalement-img"
-                classeRepli="signalement-repli"
-                repli={
-                  <svg viewBox="0 0 160 160" width="150" height="150" aria-hidden="true">
-                    <path
-                      d="M30 24h100a22 22 0 0 1 22 22v50a22 22 0 0 1-22 22H88l-30 26v-26H30a22 22 0 0 1-22-22V46a22 22 0 0 1 22-22z"
-                      fill="#fff"
-                    />
-                    <path
-                      d="M80 44v52M54 68h52"
-                      stroke="#d4a62a"
-                      strokeWidth="12"
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-                  </svg>
-                }
-              />
+              
             </Apparition>
 
             <h2 className="signalement-titre">
